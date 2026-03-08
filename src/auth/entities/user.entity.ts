@@ -1,15 +1,13 @@
-// src/auth/entities/user.entity.ts
-import { Entity, Column, PrimaryGeneratedColumn, OneToOne, OneToMany } from 'typeorm';
-import { Doctor } from '../../doctor/entities/doctor.entity';
-import { Patient } from '../../patient/entities/patient.entity';
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 export enum UserRole {
   DOCTOR = 'doctor',
   PATIENT = 'patient',
 }
 
-@Entity('users')
+@Entity()
 export class User {
+
   @PrimaryGeneratedColumn()
   id: number;
 
@@ -19,15 +17,13 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
-  password: string;
+  @Column({ nullable: true })
+  googleId: string;
 
-  @Column({ type: 'enum', enum: UserRole })
+  @Column({
+    type: 'enum',
+    enum: UserRole,
+    nullable: true,
+  })
   role: UserRole;
-
-  @OneToOne(() => Doctor, doctor => doctor.user)
-  doctor: Doctor;
-
-  @OneToOne(() => Patient, patient => patient.user)
-  patient: Patient;
 }
