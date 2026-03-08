@@ -9,6 +9,7 @@ import { User } from './auth/entities/user.entity';
 import { Doctor } from './doctor/entities/doctor.entity';
 import { Patient } from './patient/entities/patient.entity';
 import { Availability } from './availability/entities/availability.entity';
+import { HelloController } from './hello/hello.controller';
 
 @Module({
   imports: [
@@ -27,5 +28,6 @@ import { Availability } from './availability/entities/availability.entity';
       synchronize: true,  // auto-create tables (only for dev)
     }),
   ],
+  controllers: [HelloController],
 })
 export class AppModule {}
